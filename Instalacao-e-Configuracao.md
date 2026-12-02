@@ -98,14 +98,3 @@ Como o VRP é um framework **Headless**, você pode personalizar limites, interv
 // Incluir o Vision RP
 #include <vrp>
 ```
-
----
-
-## Como Atualizar o Framework
-
-Sempre que uma nova versão do **Vision RP** for lançada no GitHub, atualize a dependência no seu servidor rodando:
-
-```bash
-sampctl package ensure --update
-sampctl package build
-```
