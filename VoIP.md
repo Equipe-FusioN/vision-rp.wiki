@@ -6,7 +6,7 @@ O **Vision RP** mantém o núcleo livre de dependências pesadas ou plugins que 
 
 ## Extensão SAMPVoice (`extensions/vrp_voice.inc`)
 
-Esta extensão integra o plugin **[CyberMor/sampvoice](https://github.com)** ao ciclo de vida do VRP, configurando automaticamente:
+Esta extensão integra o plugin **[CyberMor/sampvoice](https://github.com/CyberMor/sampvoice)** ao ciclo de vida do VRP, configurando automaticamente:
 
 * **Voz Local por Proximidade:** Stream dinâmico anexado ao jogador com alcance de `20.0` metros.
 * **Canais de Rádio Criptografados:** Até `99` frequências de rádio isoladas (`1` a `99`) com criação automática de streams globais sob demanda.
