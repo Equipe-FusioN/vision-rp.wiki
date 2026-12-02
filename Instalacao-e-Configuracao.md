@@ -9,15 +9,15 @@ O **Vision RP (VRP)** foi projetado para ser instalado e atualizado automaticame
 1. Abra o terminal na pasta raiz do repositório do seu servidor SA-MP.
 2. Caso ainda não tenha um manifesto `pawn.json`, inicialize o projeto:
    ```bash
-   sampctl package init
+   sampctl init
    ```
-3. Instale o **Vision RP** como dependência (substitua `SeuUsuarioGitHub` pelo dono do repositório):
+3. Instale o **Vision RP** como dependência:
    ```bash
-   sampctl package install SeuUsuarioGitHub/vision-rp
+   sampctl install Equipe-FusioN/vision-rp
    ```
 4. Baixe e verifique todos os pacotes e plugins:
    ```bash
-   sampctl package ensure
+   sampctl ensure
    ```
 
 ---
