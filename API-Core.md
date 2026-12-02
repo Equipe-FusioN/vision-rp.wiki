@@ -122,7 +122,7 @@ Constantes padrão de tipo: `VRP_NOTIFY_INFO`, `VRP_NOTIFY_SUCCESS`, `VRP_NOTIFY
 
 ---
 
-## 6. Status & Interação (Tecla F)
+## 6. Status & Interação
 
 ### `core/status.inc`
 * `Float:VRP_GetHunger(playerid)` / `Float:VRP_GetThirst(playerid)` / `Float:VRP_GetStress(playerid)` — Getters de estado (`0.0` a `100.0`).
@@ -136,3 +136,4 @@ Constantes padrão de tipo: `VRP_NOTIFY_INFO`, `VRP_NOTIFY_SUCCESS`, `VRP_NOTIFY
 * `bool:VRP_DestroyInteractPoint(pointId)` — Remove um ponto interativo.
 * `VRP_GetPlayerNearestInteract(playerid)` — Retorna o ID do ponto interativo mais próximo do jogador (ou `-1`).
 * **Callback:**
+  * `forward VRP_OnPlayerInteract(playerid, pointId, const tag[], extraId);`
