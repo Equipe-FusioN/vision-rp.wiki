@@ -18,7 +18,7 @@ Esta extensão integra o plugin **[CyberMor/sampvoice](https://github.com/CyberM
 
 ## Como Ativar no seu Servidor
 
-1. Baixe a include `sampvoice.inc` e os binários do plugin (`sampvoice.dll` / `sampvoice.so`) no repositório oficial do [SAMPVoice](https://github.com) e adicione-os ao seu servidor.
+1. Baixe a include `sampvoice.inc` e os binários do plugin (`sampvoice.dll` / `sampvoice.so`) no repositório oficial do [SAMPVoice](https://github.com/CyberMor/sampvoice) e adicione-os ao seu servidor.
 2. No seu gamemode principal, defina `VRP_USE_SAMPVOICE` **antes** de incluir `<vrp>`:
 
 ```pawn
