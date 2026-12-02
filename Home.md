@@ -11,4 +11,4 @@ Esta Wiki contém toda a documentação técnica necessária para instalar, conf
 * **[Instalação e Configuração](Instalacao-e-Configuracao):** Como instalar via `sampctl`, configurar o `mysql.ini` e personalizar os limites do framework.
 * **[Referência da API: Core](API-Core):** Contas, Administração, Multi-Personagem, Metadados, Economia, Status e Interação.
 * **[Referência da API: Gameplay](API-Gameplay):** Inventário, Drops, Veículos, Garagens, Propriedades, Facções, Empregos, Polícia, EMS, Lojas, Crafting, Acessórios, Celular e Crime.
-* **[Extensões e VoIP](Extensoes-e-VoIP):** Como habilitar voz por proximidade e rádio com SAMPVoice.
+* **[Extensões: VoIP](Extensoes):** Como habilitar voz por proximidade e rádio com SAMPVoice.
