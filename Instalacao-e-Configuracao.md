@@ -1,21 +1,28 @@
 # Instalação e Configuração
 
-O **Vision RP (VRP)** foi projetado para ser instalado e atualizado automaticamente através do **[sampctl](https://github.com)**, garantindo que todas as dependências (YSI 5.x, MySQL R41-4, sscanf2 e samp-bcrypt) sejam baixadas nas versões exatas testadas com o framework.
+O **Vision RP (VRP)** foi projetado para ser instalado e utilizado como dependência de projetos Pawn através do **[sampctl](https://github.com/Southclaws/sampctl)**.
+
+O framework utiliza bibliotecas e plugins externos, incluindo YSI 5.x, BlueG MySQL R41-4, sscanf2 e samp-bcrypt. As dependências são declaradas no manifesto do projeto para facilitar sua instalação e configuração.
 
 ---
 
 ## Passo 1: Instalação via `sampctl`
 
-1. Abra o terminal na pasta raiz do repositório do seu servidor SA-MP.
+1. Abra o terminal na pasta raiz do projeto do seu servidor SA-MP/open.mp.
 2. Caso ainda não tenha um manifesto `pawn.json`, inicialize o projeto:
+
    ```bash
    sampctl init
    ```
+
 3. Instale o **Vision RP** como dependência:
+
    ```bash
    sampctl install Equipe-FusioN/vision-rp
    ```
-4. Baixe e verifique todos os pacotes e plugins:
+
+4. Baixe e verifique os pacotes e plugins necessários:
+
    ```bash
    sampctl ensure
    ```
@@ -24,35 +31,43 @@ O **Vision RP (VRP)** foi projetado para ser instalado e atualizado automaticame
 
 ## Passo 2: Configuração do Banco de Dados (MySQL)
 
-O VRP utiliza a função nativa `mysql_connect_file()` do plugin BlueG MySQL R41+, que lê as credenciais de um arquivo `.ini` localizado na **pasta raiz do servidor** (ao lado do executável `samp-server.exe`).
+O VRP utiliza o plugin **BlueG MySQL R41-4** para comunicação com o banco de dados.
 
-1. Importe o arquivo `schema.sql` (disponível na raiz do repositório `vision-rp`) no seu servidor MySQL/MariaDB.
-2. Crie o arquivo `mysql.ini` na raiz do seu servidor:
+A conexão é configurada através da função `mysql_connect_file()`, que lê as credenciais de um arquivo `.ini`.
 
-```ini
-hostname = 127.0.0.1
-username = root
-password = 
-database = vision_rp
-server_port = 3306
-auto_reconnect = true
-pool_size = 2
-```
+Esse arquivo deve ficar na **pasta raiz do servidor**, junto ao executável `samp-server.exe` ou `omp-server.exe`.
 
-> **Aviso de Segurança:** Nunca envie o arquivo `mysql.ini` para o Git. Adicione `*.ini` ao seu `.gitignore`.
+1. Crie um banco de dados MySQL/MariaDB para o servidor.
+2. Importe o arquivo `schema.sql`, disponível na raiz do repositório `vision-rp`.
+3. Crie o arquivo `mysql.ini` na raiz do servidor:
+
+   ```ini
+   hostname = 127.0.0.1
+   username = root
+   password =
+   database = vision_rp
+   server_port = 3306
+   auto_reconnect = true
+   pool_size = 2
+   ```
+
+> **Aviso de segurança:** Nunca envie o arquivo `mysql.ini` para o Git. Adicione `*.ini` ao `.gitignore` para evitar o versionamento acidental de credenciais.
 
 ---
 
 ## Passo 3: Configurações Globais (`#define`)
 
-Como o VRP é um framework **Headless**, você pode personalizar limites, intervalos de timers e valores iniciais sobrescrevendo as macros **antes** de incluir `<vrp>` no seu gamemode principal:
+O VRP permite personalizar limites, intervalos de timers e valores iniciais através de macros.
+
+Essas definições devem ser declaradas **antes** de incluir `<vrp>` no gamemode principal.
+
+Exemplo de configuração:
 
 ```pawn
 // Arquivo de conexão MySQL na raiz do servidor
 #define VRP_MYSQL_FILE              "mysql.ini"
 
 // Contas e Personagens
-#define VRP_MAX_CHARACTERS          (3)
 #define VRP_AUTOSAVE_INTERVAL       (300000) // 5 minutos em ms
 #define VRP_MAX_METADATA_KEYS       (32)
 #define VRP_MAX_REPORTS             (64)
@@ -98,3 +113,23 @@ Como o VRP é um framework **Headless**, você pode personalizar limites, interv
 // Incluir o Vision RP
 #include <vrp>
 ```
+
+> **Importante:** O VRP utiliza o modelo **single-character**: cada conta possui exatamente um personagem, e o nome de usuário da conta também identifica esse personagem. Não é necessário configurar limites de personagens por conta.
+
+---
+
+## Passo 4: Integração com o Gamemode
+
+O Vision RP é um framework **Headless**. Isso significa que ele não controla a interface ou os fluxos visuais do servidor.
+
+O gamemode consumidor é responsável por implementar:
+
+- Fluxo de registro e login.
+- Interfaces, diálogos e mensagens.
+- Apresentação dos dados do personagem.
+- Spawn e posicionamento dos jogadores.
+- Comandos e regras específicas do servidor.
+
+O framework fornece as APIs e os callbacks necessários para integrar esses fluxos aos seus sistemas internos.
+
+Consulte as páginas [Referência da API: Core](API-Core) e [Referência da API: Gameplay](API-Gameplay) para conhecer os recursos disponíveis.
