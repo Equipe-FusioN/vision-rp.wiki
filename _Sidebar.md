@@ -1,4 +1,4 @@
-### Vision RP (v1.2)
+### Vision RP (v1.3)
 * [Início](Home)
 * [Instalação e Configuração](Instalacao-e-Configuracao)
 
